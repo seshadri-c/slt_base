@@ -83,7 +83,7 @@ def test_epoch(epoch,valid_loader, model, criterion):
 		
 def	training_testing(test_loader, model, criterion, model_opt, num_epochs, resume, dict_int_word):
 	
-	checkpoint_dir = "/ssd_scratch/cvit/seshadri_c/TRAIN_1/checkpoints/"
+	checkpoint_dir = "./checkpoints/"
 	checkpoint_path_latest = checkpoint_dir + "checkpoint_latest.pt"
 	model, model_opt, epoch = load_ckp(checkpoint_path_latest, model, model_opt)
 	print("Model loaded succesfully from : ", checkpoint_path_latest)
@@ -92,8 +92,8 @@ def	training_testing(test_loader, model, criterion, model_opt, num_epochs, resum
 		
 def main():
 	
-	video_features_path = "/ssd_scratch/cvit/seshadri_c/phoenix_features"
-	text_path = "/ssd_scratch/cvit/seshadri_c/PHOENIX-2014-T-release-v3/PHOENIX-2014-T/annotations/manual"
+	video_features_path = "./phoenix_features"
+	text_path = "./data/PHOENIX-2014-T/annotations/manual"
 	
 	train_video_path = os.path.join(video_features_path,"train")
 	dev_video_path = os.path.join(video_features_path,"dev")

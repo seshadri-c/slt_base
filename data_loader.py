@@ -6,7 +6,7 @@ import torch
 import numpy as np
 from training_setup import *
 
-text_path = "/ssd_scratch/cvit/seshadri_c/PHOENIX-2014-T-release-v3/PHOENIX-2014-T/annotations/manual"
+text_path = "./data/PHOENIX-2014-T/annotations/manual"
 
 train_text_path = os.path.join(text_path,"PHOENIX-2014-T.train.corpus.csv")
 

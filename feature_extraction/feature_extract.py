@@ -10,7 +10,7 @@ print('use_cuda: {}'.format(use_cuda))
 device = torch.device("cuda" if use_cuda else "cpu")  
 
 #SETTING UP DATA PATH
-video_path = "/ssd_scratch/cvit/seshadri_c/PHOENIX-2014-T-release-v3/PHOENIX-2014-T/features/fullFrame-210x260px"
+video_path = "./data/PHOENIX-2014-T/features/fullFrame-210x260px"
 
 train_video_path = os.path.join(video_path,"train")
 dev_video_path = os.path.join(video_path,"dev")
@@ -51,9 +51,9 @@ def main():
 	model.to(device)
 	model.train(False)
 	
-	#train_feature_path = "/ssd_scratch/cvit/seshadri_c/phoenix_features/train"
-	#test_feature_path = "/ssd_scratch/cvit/seshadri_c/phoenix_features/test"
-	dev_feature_path = "/ssd_scratch/cvit/seshadri_c/phoenix_features/dev"
+	#train_feature_path = "./phoenix_features/train"
+	#test_feature_path = "./phoenix_features/test"
+	dev_feature_path = "./phoenix_features/dev"
 	
 	#feature_extract(train_loader,train_feature_path,model)
 	#feature_extract(test_loader,test_feature_path,model)

@@ -65,17 +65,18 @@ The BLEU field in that log is empty, so no BLEU number is claimed for Multi30k.
 | `toy_example.py` | Copy-task sanity check for the Transformer on random data. |
 | `real_world_example.py` | Multi30k German-English training example. |
 | `make_data_ready.py` | Downloads and unpacks Multi30k (used by the example). |
-| `script1.sh` | Example batch-job script that launches `train.py`. |
+| `script1.sh` | Minimal launcher for `train.py` (add your own scheduler directives and environment activation). |
 | `requirements.txt` | Pinned environment (torch 1.5.1, torchtext 0.6.0, spaCy 2.3.5). |
-| `output.txt`, `train.txt`, `dev.txt`, `test.txt` | Logs referred to above. |
+| `output.txt`, `train.txt`, `dev.txt`, `test.txt` | Logs referred to above (machine-specific directory prefixes in them were replaced by `<path>`; no numbers were changed). |
 
 ## How to run
 
-This section is inferred from the code; paths in the scripts point to the original data locations and must be edited first.
+This section is inferred from the code. The scripts use relative placeholder paths that you need to adapt to where you keep the data.
 
 1. Create an environment from `requirements.txt` (`pip install -r requirements.txt`, then `python -m spacy download de_core_news_sm`).
 2. Obtain RWTH-PHOENIX-Weather 2014T (see the citation below) and a pretrained RGB I3D checkpoint at `feature_extraction/models/rgb_imagenet.pt`.
-3. Edit the dataset and output paths at the top of `feature_extraction/feature_extract.py`, `data_loader.py`, `train.py` and `inference.py`,
+3. The scripts expect (as placeholders; change them to match your layout) the dataset at `./data/PHOENIX-2014-T/` (annotations in `annotations/manual`, frames in `features/fullFrame-210x260px`), extracted features in `./phoenix_features/{train,dev,test}`, and checkpoints in `./checkpoints/`.
+   Edit the path variables at the top of / inside `main()` of `feature_extraction/feature_extract.py`, `data_loader.py`, `train.py` and `inference.py` if yours differ,
    then run `python feature_extraction/feature_extract.py` (enable the split you need in `main()`; only `dev` is active by default).
 4. Train with `python train.py` (`resume = True` expects an existing checkpoint; set it to `False` for a fresh run).
 5. Decode with `python inference.py`. As committed, it builds its loader from the train split; change `train_path` to `test_path` to decode the test split.

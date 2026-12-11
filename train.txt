@@ -1,6 +1,6 @@
 use_cuda: True
-('/ssd_scratch/cvit/seshadri_c/phoenix_features/train', '/ssd_scratch/cvit/seshadri_c/PHOENIX-2014-T-release-v3/PHOENIX-2014-T/annotations/manual/PHOENIX-2014-T.train.corpus.csv')
-Model loaded succesfully from :  /ssd_scratch/cvit/seshadri_c/TRAIN_1/checkpoints/checkpoint_latest.pt
+('<path>/phoenix_features/train', '<path>/PHOENIX-2014-T-release-v3/PHOENIX-2014-T/annotations/manual/PHOENIX-2014-T.train.corpus.csv')
+Model loaded succesfully from :  <path>/TRAIN_1/checkpoints/checkpoint_latest.pt
 
 
  Pair : 1
